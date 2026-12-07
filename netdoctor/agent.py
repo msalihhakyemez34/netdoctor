@@ -13,10 +13,24 @@ import time
 from .tools import ALL_TOOLS, ToolError
 
 
+def check_api_key(key: str) -> str:
+    """Catch the common copy-paste mistakes before any request is sent."""
+    key = (key or "").strip()
+    if not key:
+        raise SystemExit("LLM_API_KEY is empty. Set it first (see README.md).")
+    if any(not ch.isprintable() for ch in key) or len(key) < 20:
+        raise SystemExit(
+            f"LLM_API_KEY looks wrong: it is {len(key)} characters long"
+            + (" and contains invisible characters" if any(not ch.isprintable() for ch in key) else "")
+            + ".\nA Gemini key is about 39 characters. In the hidden 'API key' prompt, paste with a RIGHT-CLICK,"
+            "\nnot Ctrl+V, then check that many * characters appear before pressing Enter.")
+    return key
+
+
 def make_client():
     from openai import OpenAI  # imported here so the simulator works without the package
     return OpenAI(base_url=os.environ.get("LLM_BASE_URL") or None,
-                  api_key=os.environ.get("LLM_API_KEY", "missing-key"))
+                  api_key=check_api_key(os.environ.get("LLM_API_KEY", "")))
 
 
 def _call(client, retries=4, **kw):

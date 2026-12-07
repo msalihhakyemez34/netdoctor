@@ -66,3 +66,19 @@ python evaluate.py --runs 3 --delay 4      # full experiment: 4 variants x 12 sc
 
 Note: on a Turkish-language Windows, live command outputs are in Turkish. The model
 can read them, but the simulator always produces English outputs.
+
+## One-time API key setup (Windows)
+
+Run this once in PowerShell. It asks for the key (hidden while you type) and saves it,
+together with the URL and model, as Windows user environment variables. The key is not
+stored in the project folder, so it is never uploaded to GitHub.
+
+```powershell
+[Environment]::SetEnvironmentVariable("LLM_API_KEY", [System.Net.NetworkCredential]::new("", (Read-Host "API key" -AsSecureString)).Password, "User")
+[Environment]::SetEnvironmentVariable("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/", "User")
+[Environment]::SetEnvironmentVariable("LLM_MODEL", "gemini-3.5-flash-lite", "User")
+```
+
+Open a new PowerShell window afterwards (old windows do not see the new values).
+To remove the key later: `[Environment]::SetEnvironmentVariable("LLM_API_KEY", $null, "User")`.
+Then double-click `run_experiments.bat` to run the experiments.

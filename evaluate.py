@@ -146,6 +146,12 @@ def main():
                               + " ".join(f"--{k} {getattr(a, k)}" for k in ("runs",)))
                         stop = True
                         continue
+                    if (row["error"] and "API error 4" in row["error"] and "API error 429" not in row["error"]
+                            and not any(not x["error"] for x in rows)):
+                        print(f"\nThe very first request failed with: {row['error'][:200]}")
+                        print("This will not fix itself (wrong key, model name or URL). Stopping without saving this run.")
+                        stop = True
+                        continue
                     rows.append(row)
                     save()
                     traces.write(json.dumps({**row, "complaint": sc["complaint"], **res}, ensure_ascii=False) + "\n")
