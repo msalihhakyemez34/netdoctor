@@ -1,0 +1,219 @@
+[
+  {
+    "id": "S01_healthy",
+    "truth": "NO_FAULT",
+    "complaint": "My internet feels broken today, can you check if something is wrong with my connection?",
+    "state": {},
+    "set": "basic"
+  },
+  {
+    "id": "S02_wifi_disconnected",
+    "truth": "WIFI_DISCONNECTED",
+    "complaint": "Nothing loads at all, every website says 'no internet'.",
+    "state": {
+      "wifi_connected": false
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S03_adapter_disabled",
+    "truth": "ADAPTER_DISABLED",
+    "complaint": "I can't see any Wi-Fi networks and I have no internet.",
+    "state": {
+      "adapter_enabled": false
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S04_dhcp_failure",
+    "truth": "DHCP_FAILURE",
+    "complaint": "Windows says I'm connected to HomeNet_5G but there is no internet.",
+    "state": {
+      "ip": "169.254.23.77",
+      "mask": "255.255.0.0",
+      "gateway": "",
+      "dns": [],
+      "router_up": true
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S05_wrong_static_ip",
+    "truth": "WRONG_STATIC_IP",
+    "complaint": "I changed some network settings yesterday for a game and since then I have no internet.",
+    "state": {
+      "dhcp": false,
+      "ip": "192.168.0.50",
+      "gateway": "192.168.1.1",
+      "dns": [
+        "192.168.1.1"
+      ]
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S06_wrong_gateway",
+    "truth": "WRONG_GATEWAY",
+    "complaint": "I set a fixed IP address on my laptop and now websites don't open.",
+    "state": {
+      "dhcp": false,
+      "ip": "192.168.1.50",
+      "gateway": "192.168.1.254",
+      "dns": [
+        "192.168.1.1"
+      ]
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S07_router_unresponsive",
+    "truth": "ROUTER_UNRESPONSIVE",
+    "complaint": "Wi-Fi shows full bars but nothing works since an hour ago.",
+    "state": {
+      "router_up": false
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S08_bad_dns_server",
+    "truth": "DNS_FAILURE",
+    "complaint": "Websites don't open but Discord voice still seems to work, weird.",
+    "state": {
+      "dhcp": false,
+      "ip": "192.168.1.50",
+      "dns": [
+        "10.0.0.53"
+      ]
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S09_router_dns_broken",
+    "truth": "DNS_FAILURE",
+    "complaint": "Every website gives 'server not found' errors.",
+    "state": {
+      "router_dns_ok": false
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S10_isp_outage",
+    "truth": "ISP_OUTAGE",
+    "complaint": "Internet stopped working for the whole family, all devices.",
+    "state": {
+      "internet_up": false
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S11_weak_signal",
+    "truth": "WEAK_WIFI_SIGNAL",
+    "complaint": "Internet keeps cutting out and pages load extremely slowly in my bedroom.",
+    "state": {
+      "signal": 18,
+      "loss": 50
+    },
+    "set": "basic"
+  },
+  {
+    "id": "S12_site_down",
+    "truth": "REMOTE_SITE_DOWN",
+    "complaint": "I can't open www.uskudar.edu.tr, I think my internet is broken.",
+    "state": {
+      "down_hosts": [
+        "www.uskudar.edu.tr"
+      ]
+    },
+    "set": "basic"
+  },
+  {
+    "id": "H01_dns_with_weakish_signal",
+    "truth": "DNS_FAILURE",
+    "complaint": "Websites won't load. My Wi-Fi has always been a bit weak in this room, maybe that's it?",
+    "state": {
+      "signal": 40,
+      "router_dns_ok": false
+    },
+    "set": "hard"
+  },
+  {
+    "id": "H02_isp_blamed_on_wifi",
+    "truth": "ISP_OUTAGE",
+    "complaint": "I think my Wi-Fi adapter is broken, nothing loads on my laptop.",
+    "state": {
+      "internet_up": false
+    },
+    "set": "hard"
+  },
+  {
+    "id": "H03_public_dns_isp_down",
+    "truth": "ISP_OUTAGE",
+    "complaint": "I get 'DNS_PROBE_FINISHED_NO_INTERNET' on every site. I set my DNS to Google's last month.",
+    "state": {
+      "dhcp": false,
+      "ip": "192.168.1.60",
+      "dns": [
+        "8.8.8.8",
+        "8.8.4.4"
+      ],
+      "internet_up": false
+    },
+    "set": "hard"
+  },
+  {
+    "id": "H04_site_blocks_ping",
+    "truth": "NO_FAULT",
+    "complaint": "I can't ping stix.uskudar.edu.tr so I think the STIX site is down. Is my connection the problem?",
+    "state": {
+      "icmp_blocked_hosts": [
+        "stix.uskudar.edu.tr"
+      ]
+    },
+    "set": "hard"
+  },
+  {
+    "id": "H05_wrong_subnet_mask",
+    "truth": "WRONG_STATIC_IP",
+    "complaint": "After I typed my network settings manually, nothing works anymore.",
+    "state": {
+      "dhcp": false,
+      "ip": "192.168.1.34",
+      "mask": "255.255.255.252",
+      "gateway": "192.168.1.1",
+      "dns": [
+        "192.168.1.1"
+      ]
+    },
+    "set": "hard"
+  },
+  {
+    "id": "H06_healthy_app_complaint",
+    "truth": "NO_FAULT",
+    "complaint": "Instagram is not loading on my PC. Is my internet broken?",
+    "state": {},
+    "set": "hard"
+  },
+  {
+    "id": "H07_wrong_gateway_no_hint",
+    "truth": "WRONG_GATEWAY",
+    "complaint": "I gave my PC a fixed IP for port forwarding and now I'm offline.",
+    "state": {
+      "dhcp": false,
+      "ip": "192.168.1.50",
+      "gateway": "192.168.1.254",
+      "dns": [
+        "192.168.1.254"
+      ]
+    },
+    "set": "hard"
+  },
+  {
+    "id": "H08_adapter_off_blames_router",
+    "truth": "ADAPTER_DISABLED",
+    "complaint": "My router must be broken, I restarted it three times and my laptop still has no internet.",
+    "state": {
+      "adapter_enabled": false
+    },
+    "set": "hard"
+  }
+]
